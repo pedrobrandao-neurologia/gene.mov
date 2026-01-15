@@ -1,0 +1,2366 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>GeneMov | Guia Genético de Distúrbios do Movimento</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,wght@0,400;0,500;0,600;0,700&family=Fraunces:ital,wght@0,400;0,600;0,700;1,400&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary: #1a365d;
+            --primary-light: #2c5282;
+            --accent: #ed8936;
+            --accent-hover: #dd6b20;
+            --bg: #f7fafc;
+            --bg-card: #ffffff;
+            --text: #2d3748;
+            --text-light: #718096;
+            --border: #e2e8f0;
+            --success: #38a169;
+            --warning: #d69e2e;
+            --danger: #e53e3e;
+            
+            /* Category colors */
+            --parkinsonismo: #667eea;
+            --ataxia: #48bb78;
+            --distonia: #ed64a6;
+            --coreia: #f6ad55;
+            --mioclonia: #4fd1c5;
+            
+            --shadow-sm: 0 1px 2px rgba(0,0,0,0.05);
+            --shadow: 0 4px 6px -1px rgba(0,0,0,0.1), 0 2px 4px -1px rgba(0,0,0,0.06);
+            --shadow-lg: 0 10px 15px -3px rgba(0,0,0,0.1), 0 4px 6px -2px rgba(0,0,0,0.05);
+            --shadow-xl: 0 20px 25px -5px rgba(0,0,0,0.1), 0 10px 10px -5px rgba(0,0,0,0.04);
+            
+            --radius: 12px;
+            --radius-sm: 8px;
+            --transition: all 0.2s ease;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'DM Sans', sans-serif;
+            background: var(--bg);
+            color: var(--text);
+            line-height: 1.6;
+            min-height: 100vh;
+        }
+
+        /* Header */
+        .header {
+            background: linear-gradient(135deg, var(--primary) 0%, var(--primary-light) 100%);
+            color: white;
+            padding: 1rem 2rem;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            box-shadow: var(--shadow-lg);
+        }
+
+        .header-content {
+            max-width: 1400px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 1rem;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+        }
+
+        .logo-icon {
+            width: 48px;
+            height: 48px;
+            background: rgba(255,255,255,0.15);
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.5rem;
+        }
+
+        .logo h1 {
+            font-family: 'Fraunces', serif;
+            font-size: 1.75rem;
+            font-weight: 700;
+            letter-spacing: -0.5px;
+        }
+
+        .logo span {
+            font-size: 0.85rem;
+            opacity: 0.85;
+            font-weight: 400;
+        }
+
+        .header-nav {
+            display: flex;
+            gap: 0.5rem;
+        }
+
+        .nav-btn {
+            background: rgba(255,255,255,0.1);
+            border: 1px solid rgba(255,255,255,0.2);
+            color: white;
+            padding: 0.5rem 1rem;
+            border-radius: var(--radius-sm);
+            cursor: pointer;
+            font-size: 0.9rem;
+            font-weight: 500;
+            transition: var(--transition);
+        }
+
+        .nav-btn:hover, .nav-btn.active {
+            background: rgba(255,255,255,0.2);
+            border-color: rgba(255,255,255,0.4);
+        }
+
+        /* Main Container */
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 2rem;
+        }
+
+        /* Search Section */
+        .search-section {
+            background: var(--bg-card);
+            border-radius: var(--radius);
+            padding: 2rem;
+            box-shadow: var(--shadow);
+            margin-bottom: 2rem;
+        }
+
+        .search-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 1.5rem;
+            flex-wrap: wrap;
+            gap: 1rem;
+        }
+
+        .search-header h2 {
+            font-family: 'Fraunces', serif;
+            font-size: 1.5rem;
+            color: var(--primary);
+        }
+
+        .search-modes {
+            display: flex;
+            gap: 0.5rem;
+            flex-wrap: wrap;
+        }
+
+        .mode-btn {
+            padding: 0.5rem 1rem;
+            border: 2px solid var(--border);
+            background: white;
+            border-radius: 50px;
+            cursor: pointer;
+            font-size: 0.85rem;
+            font-weight: 500;
+            transition: var(--transition);
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .mode-btn:hover {
+            border-color: var(--primary);
+            color: var(--primary);
+        }
+
+        .mode-btn.active {
+            background: var(--primary);
+            border-color: var(--primary);
+            color: white;
+        }
+
+        .search-box {
+            position: relative;
+            margin-bottom: 1.5rem;
+        }
+
+        .search-input {
+            width: 100%;
+            padding: 1rem 1.25rem 1rem 3.5rem;
+            border: 2px solid var(--border);
+            border-radius: var(--radius);
+            font-size: 1.1rem;
+            transition: var(--transition);
+            font-family: inherit;
+        }
+
+        .search-input:focus {
+            outline: none;
+            border-color: var(--primary);
+            box-shadow: 0 0 0 3px rgba(26, 54, 93, 0.1);
+        }
+
+        .search-icon {
+            position: absolute;
+            left: 1.25rem;
+            top: 50%;
+            transform: translateY(-50%);
+            font-size: 1.25rem;
+            color: var(--text-light);
+        }
+
+        .clear-btn {
+            position: absolute;
+            right: 1rem;
+            top: 50%;
+            transform: translateY(-50%);
+            background: var(--border);
+            border: none;
+            width: 28px;
+            height: 28px;
+            border-radius: 50%;
+            cursor: pointer;
+            font-size: 1rem;
+            color: var(--text-light);
+            display: none;
+            align-items: center;
+            justify-content: center;
+            transition: var(--transition);
+        }
+
+        .clear-btn.visible {
+            display: flex;
+        }
+
+        .clear-btn:hover {
+            background: var(--text-light);
+            color: white;
+        }
+
+        /* Category Filters */
+        .category-filters {
+            display: flex;
+            gap: 0.75rem;
+            flex-wrap: wrap;
+        }
+
+        .category-chip {
+            padding: 0.5rem 1rem;
+            border-radius: 50px;
+            cursor: pointer;
+            font-size: 0.85rem;
+            font-weight: 600;
+            transition: var(--transition);
+            border: 2px solid transparent;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .category-chip.all {
+            background: var(--border);
+            color: var(--text);
+        }
+
+        .category-chip.parkinsonismo { background: rgba(102, 126, 234, 0.15); color: var(--parkinsonismo); }
+        .category-chip.ataxia { background: rgba(72, 187, 120, 0.15); color: var(--ataxia); }
+        .category-chip.distonia { background: rgba(237, 100, 166, 0.15); color: var(--distonia); }
+        .category-chip.coreia { background: rgba(246, 173, 85, 0.15); color: var(--coreia); }
+        .category-chip.mioclonia { background: rgba(79, 209, 197, 0.15); color: var(--mioclonia); }
+
+        .category-chip:hover, .category-chip.active {
+            transform: translateY(-2px);
+            box-shadow: var(--shadow);
+        }
+
+        .category-chip.active.all { border-color: var(--text); background: var(--text); color: white; }
+        .category-chip.active.parkinsonismo { border-color: var(--parkinsonismo); background: var(--parkinsonismo); color: white; }
+        .category-chip.active.ataxia { border-color: var(--ataxia); background: var(--ataxia); color: white; }
+        .category-chip.active.distonia { border-color: var(--distonia); background: var(--distonia); color: white; }
+        .category-chip.active.coreia { border-color: var(--coreia); background: var(--coreia); color: white; }
+        .category-chip.active.mioclonia { border-color: var(--mioclonia); background: var(--mioclonia); color: white; }
+
+        .chip-count {
+            background: rgba(255,255,255,0.3);
+            padding: 0.1rem 0.5rem;
+            border-radius: 50px;
+            font-size: 0.75rem;
+        }
+
+        /* Results Section */
+        .results-section {
+            margin-bottom: 2rem;
+        }
+
+        .results-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 1rem;
+            flex-wrap: wrap;
+            gap: 1rem;
+        }
+
+        .results-count {
+            font-size: 1rem;
+            color: var(--text-light);
+        }
+
+        .results-count strong {
+            color: var(--primary);
+        }
+
+        .view-toggle {
+            display: flex;
+            gap: 0.25rem;
+            background: var(--border);
+            padding: 0.25rem;
+            border-radius: var(--radius-sm);
+        }
+
+        .view-btn {
+            padding: 0.5rem 0.75rem;
+            border: none;
+            background: transparent;
+            cursor: pointer;
+            border-radius: 6px;
+            transition: var(--transition);
+            font-size: 1rem;
+        }
+
+        .view-btn.active {
+            background: white;
+            box-shadow: var(--shadow-sm);
+        }
+
+        /* Cards Grid */
+        .results-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(380px, 1fr));
+            gap: 1.5rem;
+        }
+
+        .results-grid.list-view {
+            grid-template-columns: 1fr;
+        }
+
+        /* Gene Card */
+        .gene-card {
+            background: var(--bg-card);
+            border-radius: var(--radius);
+            box-shadow: var(--shadow);
+            overflow: hidden;
+            transition: var(--transition);
+            cursor: pointer;
+            position: relative;
+        }
+
+        .gene-card:hover {
+            transform: translateY(-4px);
+            box-shadow: var(--shadow-xl);
+        }
+
+        .gene-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 4px;
+        }
+
+        .gene-card.parkinsonismo::before { background: var(--parkinsonismo); }
+        .gene-card.ataxia::before { background: var(--ataxia); }
+        .gene-card.distonia::before { background: var(--distonia); }
+        .gene-card.coreia::before { background: var(--coreia); }
+        .gene-card.mioclonia::before { background: var(--mioclonia); }
+
+        .card-header {
+            padding: 1.25rem 1.5rem;
+            border-bottom: 1px solid var(--border);
+        }
+
+        .card-header-top {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            margin-bottom: 0.5rem;
+        }
+
+        .gene-name {
+            font-family: 'Fraunces', serif;
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: var(--primary);
+        }
+
+        .inheritance-badge {
+            padding: 0.25rem 0.75rem;
+            border-radius: 50px;
+            font-size: 0.75rem;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        .inheritance-badge.AD { background: #fef3c7; color: #92400e; }
+        .inheritance-badge.AR { background: #dbeafe; color: #1e40af; }
+        .inheritance-badge.XL { background: #fce7f3; color: #9d174d; }
+        .inheritance-badge.FR { background: #f3e8ff; color: #7c3aed; }
+
+        .disease-name {
+            font-size: 0.95rem;
+            color: var(--text-light);
+            font-style: italic;
+        }
+
+        .card-body {
+            padding: 1.25rem 1.5rem;
+        }
+
+        .card-row {
+            display: flex;
+            gap: 0.5rem;
+            margin-bottom: 0.75rem;
+            align-items: flex-start;
+        }
+
+        .card-row:last-child {
+            margin-bottom: 0;
+        }
+
+        .row-icon {
+            width: 24px;
+            height: 24px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+            font-size: 0.9rem;
+        }
+
+        .row-content {
+            flex: 1;
+        }
+
+        .row-label {
+            font-size: 0.75rem;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            color: var(--text-light);
+            margin-bottom: 0.1rem;
+        }
+
+        .row-value {
+            font-size: 0.9rem;
+            color: var(--text);
+        }
+
+        .card-footer {
+            padding: 1rem 1.5rem;
+            background: var(--bg);
+            border-top: 1px solid var(--border);
+        }
+
+        .technique-tag {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.35rem;
+            padding: 0.35rem 0.75rem;
+            background: white;
+            border: 1px solid var(--border);
+            border-radius: 50px;
+            font-size: 0.8rem;
+            font-weight: 500;
+            margin: 0.25rem;
+        }
+
+        .technique-tag.essential {
+            background: #fef3c7;
+            border-color: #fcd34d;
+            color: #92400e;
+        }
+
+        /* Prevalence indicators */
+        .prevalence-indicator {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .prevalence-dots {
+            display: flex;
+            gap: 3px;
+        }
+
+        .prevalence-dot {
+            width: 8px;
+            height: 8px;
+            border-radius: 50%;
+            background: var(--border);
+        }
+
+        .prevalence-dot.filled { background: var(--success); }
+        .prevalence-dot.half { background: linear-gradient(90deg, var(--success) 50%, var(--border) 50%); }
+
+        /* Modal */
+        .modal-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: rgba(0, 0, 0, 0.6);
+            backdrop-filter: blur(4px);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            z-index: 1000;
+            padding: 2rem;
+            opacity: 0;
+            visibility: hidden;
+            transition: var(--transition);
+        }
+
+        .modal-overlay.active {
+            opacity: 1;
+            visibility: visible;
+        }
+
+        .modal {
+            background: var(--bg-card);
+            border-radius: var(--radius);
+            max-width: 700px;
+            width: 100%;
+            max-height: 90vh;
+            overflow-y: auto;
+            box-shadow: var(--shadow-xl);
+            transform: scale(0.9) translateY(20px);
+            transition: var(--transition);
+        }
+
+        .modal-overlay.active .modal {
+            transform: scale(1) translateY(0);
+        }
+
+        .modal-header {
+            padding: 1.5rem 2rem;
+            border-bottom: 1px solid var(--border);
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            position: sticky;
+            top: 0;
+            background: var(--bg-card);
+            z-index: 10;
+        }
+
+        .modal-close {
+            background: var(--border);
+            border: none;
+            width: 36px;
+            height: 36px;
+            border-radius: 50%;
+            cursor: pointer;
+            font-size: 1.25rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: var(--transition);
+        }
+
+        .modal-close:hover {
+            background: var(--text-light);
+            color: white;
+        }
+
+        .modal-body {
+            padding: 2rem;
+        }
+
+        .modal-section {
+            margin-bottom: 1.5rem;
+        }
+
+        .modal-section:last-child {
+            margin-bottom: 0;
+        }
+
+        .modal-section-title {
+            font-family: 'Fraunces', serif;
+            font-size: 1rem;
+            font-weight: 600;
+            color: var(--primary);
+            margin-bottom: 0.75rem;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .modal-section-content {
+            background: var(--bg);
+            padding: 1rem;
+            border-radius: var(--radius-sm);
+            font-size: 0.95rem;
+        }
+
+        .info-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 1rem;
+        }
+
+        .info-item {
+            background: var(--bg);
+            padding: 1rem;
+            border-radius: var(--radius-sm);
+        }
+
+        .info-label {
+            font-size: 0.75rem;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            color: var(--text-light);
+            margin-bottom: 0.25rem;
+        }
+
+        .info-value {
+            font-weight: 500;
+        }
+
+        /* Algorithm Section */
+        .algorithm-section {
+            background: var(--bg-card);
+            border-radius: var(--radius);
+            padding: 2rem;
+            box-shadow: var(--shadow);
+            display: none;
+        }
+
+        .algorithm-section.active {
+            display: block;
+        }
+
+        .algorithm-title {
+            font-family: 'Fraunces', serif;
+            font-size: 1.5rem;
+            color: var(--primary);
+            margin-bottom: 1.5rem;
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+        }
+
+        .phenotype-selector {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+            gap: 1rem;
+            margin-bottom: 2rem;
+        }
+
+        .phenotype-card {
+            background: var(--bg);
+            border: 2px solid var(--border);
+            border-radius: var(--radius);
+            padding: 1.25rem;
+            cursor: pointer;
+            transition: var(--transition);
+        }
+
+        .phenotype-card:hover {
+            border-color: var(--primary);
+            transform: translateY(-2px);
+            box-shadow: var(--shadow);
+        }
+
+        .phenotype-card.selected {
+            border-color: var(--accent);
+            background: rgba(237, 137, 54, 0.05);
+        }
+
+        .phenotype-icon {
+            font-size: 2rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .phenotype-name {
+            font-weight: 600;
+            font-size: 1rem;
+            margin-bottom: 0.25rem;
+        }
+
+        .phenotype-desc {
+            font-size: 0.85rem;
+            color: var(--text-light);
+        }
+
+        .recommendation-panel {
+            background: linear-gradient(135deg, var(--primary) 0%, var(--primary-light) 100%);
+            color: white;
+            border-radius: var(--radius);
+            padding: 2rem;
+            display: none;
+        }
+
+        .recommendation-panel.visible {
+            display: block;
+            animation: slideUp 0.3s ease;
+        }
+
+        @keyframes slideUp {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .rec-header {
+            font-family: 'Fraunces', serif;
+            font-size: 1.25rem;
+            margin-bottom: 1rem;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .rec-step {
+            background: rgba(255,255,255,0.1);
+            border-radius: var(--radius-sm);
+            padding: 1rem;
+            margin-bottom: 1rem;
+        }
+
+        .rec-step:last-child {
+            margin-bottom: 0;
+        }
+
+        .rec-step-title {
+            font-weight: 600;
+            margin-bottom: 0.5rem;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .rec-step-content {
+            font-size: 0.95rem;
+            opacity: 0.95;
+        }
+
+        .rec-genes {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.5rem;
+            margin-top: 0.75rem;
+        }
+
+        .rec-gene-tag {
+            background: rgba(255,255,255,0.2);
+            padding: 0.35rem 0.75rem;
+            border-radius: 50px;
+            font-size: 0.85rem;
+            font-weight: 500;
+        }
+
+        /* Quick Reference */
+        .quick-ref-section {
+            background: var(--bg-card);
+            border-radius: var(--radius);
+            padding: 2rem;
+            box-shadow: var(--shadow);
+            display: none;
+        }
+
+        .quick-ref-section.active {
+            display: block;
+        }
+
+        .ref-table {
+            width: 100%;
+            border-collapse: collapse;
+            font-size: 0.9rem;
+        }
+
+        .ref-table th {
+            background: var(--primary);
+            color: white;
+            padding: 1rem;
+            text-align: left;
+            font-weight: 600;
+            position: sticky;
+            top: 0;
+        }
+
+        .ref-table td {
+            padding: 0.75rem 1rem;
+            border-bottom: 1px solid var(--border);
+            vertical-align: top;
+        }
+
+        .ref-table tr:hover td {
+            background: var(--bg);
+        }
+
+        .ref-table .gene-col {
+            font-weight: 600;
+            color: var(--primary);
+            white-space: nowrap;
+        }
+
+        /* Footer */
+        .footer {
+            background: var(--primary);
+            color: white;
+            padding: 2rem;
+            text-align: center;
+            margin-top: 3rem;
+        }
+
+        .footer-content {
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        .footer-logo {
+            font-family: 'Fraunces', serif;
+            font-size: 1.5rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .footer-text {
+            opacity: 0.8;
+            font-size: 0.9rem;
+            margin-bottom: 1rem;
+        }
+
+        .footer-disclaimer {
+            font-size: 0.8rem;
+            opacity: 0.6;
+            border-top: 1px solid rgba(255,255,255,0.2);
+            padding-top: 1rem;
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .container {
+                padding: 1rem;
+            }
+
+            .header {
+                padding: 1rem;
+            }
+
+            .header-content {
+                flex-direction: column;
+                align-items: flex-start;
+            }
+
+            .results-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .info-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .phenotype-selector {
+                grid-template-columns: 1fr;
+            }
+
+            .search-modes {
+                width: 100%;
+            }
+
+            .mode-btn {
+                flex: 1;
+                justify-content: center;
+            }
+        }
+
+        /* Empty State */
+        .empty-state {
+            text-align: center;
+            padding: 4rem 2rem;
+            color: var(--text-light);
+        }
+
+        .empty-icon {
+            font-size: 4rem;
+            margin-bottom: 1rem;
+            opacity: 0.5;
+        }
+
+        .empty-title {
+            font-family: 'Fraunces', serif;
+            font-size: 1.5rem;
+            color: var(--text);
+            margin-bottom: 0.5rem;
+        }
+
+        /* Highlight match */
+        .highlight {
+            background: #fef3c7;
+            padding: 0 2px;
+            border-radius: 2px;
+        }
+
+        /* Loading */
+        .loading {
+            display: flex;
+            justify-content: center;
+            padding: 2rem;
+        }
+
+        .spinner {
+            width: 40px;
+            height: 40px;
+            border: 3px solid var(--border);
+            border-top-color: var(--primary);
+            border-radius: 50%;
+            animation: spin 1s linear infinite;
+        }
+
+        @keyframes spin {
+            to { transform: rotate(360deg); }
+        }
+
+        /* Print styles */
+        @media print {
+            .header, .search-section, .footer {
+                display: none;
+            }
+            .gene-card {
+                break-inside: avoid;
+                box-shadow: none;
+                border: 1px solid #ccc;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header class="header">
+        <div class="header-content">
+            <div class="logo">
+                <div class="logo-icon">🧬</div>
+                <div>
+                    <h1>GeneMov</h1>
+                    <span>Guia Genético de Distúrbios do Movimento</span>
+                </div>
+            </div>
+            <nav class="header-nav">
+                <button class="nav-btn active" data-view="search">🔍 Busca</button>
+                <button class="nav-btn" data-view="algorithm">🧭 Algoritmo</button>
+                <button class="nav-btn" data-view="reference">📋 Referência</button>
+            </nav>
+        </div>
+    </header>
+
+    <main class="container">
+        <!-- Search Section -->
+        <section class="search-section" id="searchSection">
+            <div class="search-header">
+                <h2>Busca Inteligente</h2>
+                <div class="search-modes">
+                    <button class="mode-btn active" data-mode="all">
+                        <span>🔎</span> Tudo
+                    </button>
+                    <button class="mode-btn" data-mode="gene">
+                        <span>🧬</span> Gene
+                    </button>
+                    <button class="mode-btn" data-mode="phenotype">
+                        <span>👁</span> Fenótipo
+                    </button>
+                    <button class="mode-btn" data-mode="technique">
+                        <span>🔬</span> Técnica
+                    </button>
+                </div>
+            </div>
+
+            <div class="search-box">
+                <span class="search-icon">🔍</span>
+                <input type="text" class="search-input" id="searchInput" 
+                       placeholder="Buscar por gene, doença, fenótipo ou técnica...">
+                <button class="clear-btn" id="clearBtn">✕</button>
+            </div>
+
+            <div class="category-filters">
+                <button class="category-chip all active" data-category="all">
+                    Todos <span class="chip-count" id="countAll">0</span>
+                </button>
+                <button class="category-chip parkinsonismo" data-category="parkinsonismo">
+                    🚶 Parkinsonismo <span class="chip-count" id="countParkinsonismo">0</span>
+                </button>
+                <button class="category-chip ataxia" data-category="ataxia">
+                    🎯 Ataxias <span class="chip-count" id="countAtaxia">0</span>
+                </button>
+                <button class="category-chip distonia" data-category="distonia">
+                    💪 Distonias <span class="chip-count" id="countDistonia">0</span>
+                </button>
+                <button class="category-chip coreia" data-category="coreia">
+                    🌀 Coreias <span class="chip-count" id="countCoreia">0</span>
+                </button>
+                <button class="category-chip mioclonia" data-category="mioclonia">
+                    ⚡ Mioclonias <span class="chip-count" id="countMioclonia">0</span>
+                </button>
+            </div>
+        </section>
+
+        <!-- Results Section -->
+        <section class="results-section" id="resultsSection">
+            <div class="results-header">
+                <div class="results-count">
+                    <strong id="resultsCount">0</strong> resultados encontrados
+                </div>
+                <div class="view-toggle">
+                    <button class="view-btn active" data-view="grid" title="Grade">⊞</button>
+                    <button class="view-btn" data-view="list" title="Lista">☰</button>
+                </div>
+            </div>
+            <div class="results-grid" id="resultsGrid">
+                <!-- Cards will be injected here -->
+            </div>
+        </section>
+
+        <!-- Algorithm Section -->
+        <section class="algorithm-section" id="algorithmSection">
+            <h2 class="algorithm-title">🧭 Algoritmo de Investigação Genética</h2>
+            <p style="color: var(--text-light); margin-bottom: 1.5rem;">
+                Selecione o fenótipo clínico predominante para obter recomendações de investigação genética baseadas em evidências.
+            </p>
+            
+            <div class="phenotype-selector" id="phenotypeSelector">
+                <!-- Phenotype cards will be injected -->
+            </div>
+
+            <div class="recommendation-panel" id="recommendationPanel">
+                <!-- Recommendations will be injected -->
+            </div>
+        </section>
+
+        <!-- Quick Reference Section -->
+        <section class="quick-ref-section" id="referenceSection">
+            <h2 class="algorithm-title">📋 Referência Rápida de Técnicas</h2>
+            <div style="overflow-x: auto;">
+                <table class="ref-table" id="refTable">
+                    <!-- Table will be injected -->
+                </table>
+            </div>
+        </section>
+    </main>
+
+    <!-- Modal -->
+    <div class="modal-overlay" id="modalOverlay">
+        <div class="modal" id="geneModal">
+            <div class="modal-header">
+                <div>
+                    <h2 class="gene-name" id="modalGeneName"></h2>
+                    <p class="disease-name" id="modalDiseaseName"></p>
+                </div>
+                <button class="modal-close" id="modalClose">✕</button>
+            </div>
+            <div class="modal-body" id="modalBody">
+                <!-- Content will be injected -->
+            </div>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="footer-content">
+            <div class="footer-logo">🧬 GeneMov</div>
+            <p class="footer-text">
+                Ferramenta de apoio ao diagnóstico genético em distúrbios do movimento<br>
+                Desenvolvido para <strong>GetMov.net</strong>
+            </p>
+            <p class="footer-disclaimer">
+                ⚠️ Esta ferramenta é apenas para fins educacionais e de apoio à decisão clínica. 
+                Não substitui o julgamento médico profissional. 
+                Sempre consulte as diretrizes clínicas e a literatura atualizada.
+            </p>
+        </div>
+    </footer>
+
+    <script>
+    // ============================================
+    // DATABASE - All genetic movement disorders data
+    // ============================================
+    const genesDatabase = [
+        // PARKINSONISMO
+        {
+            id: 1,
+            gene: "GBA1",
+            disease: "PARK-GBA1 (fator de risco)",
+            category: "parkinsonismo",
+            inheritance: "AD/FR",
+            inheritanceType: "FR",
+            mutationType: "Mutações de ponto (missense)",
+            technique: "Sequenciamento NGS/Sanger",
+            prevalence: 5,
+            prevalenceText: "Muito alta (4-20% DP)",
+            phenotype: "DP clássico, demência com corpos de Lewy",
+            observations: "Mais comum fator de risco genético para Parkinson. Variantes N370S e L444P mais frequentes.",
+            keywords: ["parkinson", "gaucher", "demencia", "lewy", "risco", "GBA"]
+        },
+        {
+            id: 2,
+            gene: "LRRK2",
+            disease: "PARK-LRRK2",
+            category: "parkinsonismo",
+            inheritance: "AD",
+            inheritanceType: "AD",
+            mutationType: "Mutações de ponto (p.G2019S mais comum)",
+            technique: "Sequenciamento NGS/Sanger",
+            prevalence: 4,
+            prevalenceText: "Alta (1-5% DP esporádico, até 40% em judeus Ashkenazi e árabes)",
+            phenotype: "DP clássico de início tardio, boa resposta à levodopa",
+            observations: "Penetrância incompleta idade-dependente. Variante fundadora p.G2019S em múltiplas populações.",
+            keywords: ["parkinson", "tardio", "ashkenazi", "arabe", "G2019S", "dardarin"]
+        },
+        {
+            id: 3,
+            gene: "PRKN",
+            disease: "PARK-Parkin",
+            category: "parkinsonismo",
+            inheritance: "AR",
+            inheritanceType: "AR",
+            mutationType: "Deleções/duplicações exônicas (CNVs) + ponto",
+            technique: "MLPA + Sequenciamento NGS",
+            techniqueEssential: "MLPA obrigatório",
+            prevalence: 4,
+            prevalenceText: "Alta (50% dos casos de EOPD autossômico recessivo)",
+            phenotype: "Parkinsonismo de início precoce, distonia, boa resposta L-DOPA",
+            observations: "CNVs representam ~50% das mutações. MLPA é essencial. Lenta progressão, discinesias precoces.",
+            keywords: ["parkinson", "precoce", "juvenil", "distonia", "CNV", "deleção", "EOPD", "recessivo"]
+        },
+        {
+            id: 4,
+            gene: "PINK1",
+            disease: "PARK-PINK1",
+            category: "parkinsonismo",
+            inheritance: "AR",
+            inheritanceType: "AR",
+            mutationType: "Mutações de ponto + deleções",
+            technique: "MLPA + Sequenciamento NGS",
+            techniqueEssential: "MLPA recomendado",
+            prevalence: 3,
+            prevalenceText: "Moderada (1-9% EOPD)",
+            phenotype: "Parkinsonismo de início precoce puro",
+            observations: "Segunda causa mais comum de EOPD recessivo. Fenótipo semelhante ao PRKN.",
+            keywords: ["parkinson", "precoce", "juvenil", "mitocondria", "EOPD", "recessivo"]
+        },
+        {
+            id: 5,
+            gene: "SNCA",
+            disease: "PARK-SNCA",
+            category: "parkinsonismo",
+            inheritance: "AD",
+            inheritanceType: "AD",
+            mutationType: "Duplicações/triplicações + mutações de ponto",
+            technique: "MLPA + Sequenciamento NGS",
+            techniqueEssential: "MLPA para CNVs",
+            prevalence: 2,
+            prevalenceText: "Baixa",
+            phenotype: "DP agressivo, demência precoce, disautonomia",
+            observations: "Triplicações causam fenótipo mais grave. Primeira causa genética de DP descoberta (alfa-sinucleína).",
+            keywords: ["parkinson", "demencia", "alfa-sinucleina", "triplicação", "duplicação", "agressivo"]
+        },
+        {
+            id: 6,
+            gene: "DJ1",
+            disease: "PARK-DJ1 (PARK7)",
+            category: "parkinsonismo",
+            inheritance: "AR",
+            inheritanceType: "AR",
+            mutationType: "Mutações de ponto + deleções",
+            technique: "Sequenciamento NGS + MLPA",
+            prevalence: 1,
+            prevalenceText: "Baixa (~1% EOPD)",
+            phenotype: "Parkinsonismo de início precoce puro",
+            observations: "Raro. Fenótipo semelhante a PRKN/PINK1.",
+            keywords: ["parkinson", "precoce", "recessivo", "raro"]
+        },
+        {
+            id: 7,
+            gene: "VPS35",
+            disease: "PARK-VPS35",
+            category: "parkinsonismo",
+            inheritance: "AD",
+            inheritanceType: "AD",
+            mutationType: "Mutação de ponto (p.D620N recorrente)",
+            technique: "Sequenciamento NGS",
+            prevalence: 1,
+            prevalenceText: "Muito baixa",
+            phenotype: "DP clássico de início tardio",
+            observations: "Variante p.D620N recorrente em múltiplas populações.",
+            keywords: ["parkinson", "tardio", "D620N", "retromer"]
+        },
+        {
+            id: 8,
+            gene: "ATP13A2",
+            disease: "Kufor-Rakeb (PARK9)",
+            category: "parkinsonismo",
+            inheritance: "AR",
+            inheritanceType: "AR",
+            mutationType: "Mutações de ponto + deleções",
+            technique: "Sequenciamento NGS + MLPA",
+            prevalence: 1,
+            prevalenceText: "Muito baixa",
+            phenotype: "Parkinsonismo juvenil + demência + paralisia supranuclear + espasticidade",
+            observations: "Fenótipo complexo. Pode ter acúmulo de ferro cerebral.",
+            keywords: ["parkinson", "juvenil", "demencia", "espasticidade", "kufor-rakeb", "atipico"]
+        },
+        {
+            id: 9,
+            gene: "PLA2G6",
+            disease: "PARK14 / PLAN",
+            category: "parkinsonismo",
+            inheritance: "AR",
+            inheritanceType: "AR",
+            mutationType: "Mutações de ponto",
+            technique: "Sequenciamento NGS",
+            prevalence: 1,
+            prevalenceText: "Muito baixa",
+            phenotype: "Parkinsonismo + distonia + NBIA",
+            observations: "Neurodegeneração com acúmulo de ferro cerebral (NBIA). Espectro amplo.",
+            keywords: ["parkinson", "ferro", "NBIA", "distonia", "infantil"]
+        },
+        // ATAXIAS
+        {
+            id: 10,
+            gene: "FXN",
+            disease: "Ataxia de Friedreich (FRDA)",
+            category: "ataxia",
+            inheritance: "AR",
+            inheritanceType: "AR",
+            mutationType: "Expansão GAA (íntron 1)",
+            technique: "PCR + Southern blot para expansões",
+            techniqueEssential: "Teste de expansão específico",
+            prevalence: 5,
+            prevalenceText: "Muito alta (ataxia AR mais comum)",
+            phenotype: "Ataxia progressiva + cardiomiopatia + diabetes + neuropatia",
+            observations: "98% homozigotos para expansão; 2% heterozigotos compostos. Não detectado por exoma/NGS convencional.",
+            keywords: ["ataxia", "friedreich", "cardiopatia", "diabetes", "neuropatia", "GAA", "expansão", "recessivo"]
+        },
+        {
+            id: 11,
+            gene: "ATXN3",
+            disease: "SCA3 / Machado-Joseph",
+            category: "ataxia",
+            inheritance: "AD",
+            inheritanceType: "AD",
+            mutationType: "Expansão CAG",
+            technique: "PCR para repetições + RP-PCR",
+            techniqueEssential: "Análise de expansão CAG",
+            prevalence: 5,
+            prevalenceText: "Muito alta (SCA mais comum mundialmente)",
+            phenotype: "Ataxia + distonia + parkinsonismo + oftalmoplegia + neuropatia",
+            observations: "Variabilidade fenotípica alta. Antecipação. Comum em portugueses, brasileiros, asiáticos.",
+            keywords: ["ataxia", "SCA3", "machado-joseph", "CAG", "expansão", "distonia", "dominante"]
+        },
+        {
+            id: 12,
+            gene: "ATXN2",
+            disease: "SCA2",
+            category: "ataxia",
+            inheritance: "AD",
+            inheritanceType: "AD",
+            mutationType: "Expansão CAG",
+            technique: "PCR para repetições + RP-PCR",
+            techniqueEssential: "Análise de expansão CAG",
+            prevalence: 4,
+            prevalenceText: "Alta",
+            phenotype: "Ataxia + sacadas oculares lentas características + neuropatia",
+            observations: "Sacadas lentas são marcador precoce. Expansões intermediárias aumentam risco de ELA.",
+            keywords: ["ataxia", "SCA2", "CAG", "expansão", "sacadas", "ELA", "dominante"]
+        },
+        {
+            id: 13,
+            gene: "ATXN1",
+            disease: "SCA1",
+            category: "ataxia",
+            inheritance: "AD",
+            inheritanceType: "AD",
+            mutationType: "Expansão CAG",
+            technique: "PCR para repetições + RP-PCR",
+            techniqueEssential: "Análise de expansão CAG",
+            prevalence: 4,
+            prevalenceText: "Alta",
+            phenotype: "Ataxia + sinais piramidais + oftalmoparesia",
+            observations: "Antecipação marcante. Progressão mais rápida que SCA2/3.",
+            keywords: ["ataxia", "SCA1", "CAG", "expansão", "piramidal", "dominante"]
+        },
+        {
+            id: 14,
+            gene: "CACNA1A",
+            disease: "SCA6 / EA2 / FHM1",
+            category: "ataxia",
+            inheritance: "AD",
+            inheritanceType: "AD",
+            mutationType: "Expansão CAG (pequena) / mutações de ponto",
+            technique: "PCR para repetições + Sequenciamento NGS",
+            prevalence: 4,
+            prevalenceText: "Alta",
+            phenotype: "Ataxia cerebelar pura tardia / ataxia episódica tipo 2 / migrânea hemiplégica",
+            observations: "Múltiplos fenótipos alélicos. Canalopatia de cálcio. Expansões pequenas (20-33 repeats).",
+            keywords: ["ataxia", "SCA6", "episodica", "EA2", "migrânea", "canalopatia", "CAG", "CACNA1A"]
+        },
+        {
+            id: 15,
+            gene: "ATXN7",
+            disease: "SCA7",
+            category: "ataxia",
+            inheritance: "AD",
+            inheritanceType: "AD",
+            mutationType: "Expansão CAG",
+            technique: "PCR para repetições + RP-PCR",
+            techniqueEssential: "Análise de expansão CAG",
+            prevalence: 3,
+            prevalenceText: "Moderada",
+            phenotype: "Ataxia + retinopatia pigmentar / degeneração macular",
+            observations: "Única SCA com envolvimento retiniano. Antecipação muito marcante.",
+            keywords: ["ataxia", "SCA7", "retina", "cegueira", "CAG", "expansão", "macular"]
+        },
+        {
+            id: 16,
+            gene: "TBP",
+            disease: "SCA17 / HDL4",
+            category: "ataxia",
+            inheritance: "AD",
+            inheritanceType: "AD",
+            mutationType: "Expansão CAG/CAA",
+            technique: "PCR para repetições + RP-PCR",
+            prevalence: 3,
+            prevalenceText: "Moderada",
+            phenotype: "Ataxia + coreia + demência + parkinsonismo + psiquiatria",
+            observations: "Fenocópia de Huntington (HDL4). Fenótipo muito variável.",
+            keywords: ["ataxia", "SCA17", "huntington", "coreia", "demencia", "HDL4"]
+        },
+        {
+            id: 17,
+            gene: "FGF14",
+            disease: "SCA27B",
+            category: "ataxia",
+            inheritance: "AD",
+            inheritanceType: "AD",
+            mutationType: "Expansão GAA intrónica",
+            technique: "PCR + Southern blot + Long-read sequencing",
+            techniqueEssential: "Análise de expansão GAA específica",
+            prevalence: 4,
+            prevalenceText: "Alta (recentemente reconhecida como comum)",
+            phenotype: "Ataxia de início tardio + tremor + nistagmo episódico",
+            observations: "Descoberta recente (2023). Provavelmente subestimada. Não detectada por exoma convencional.",
+            keywords: ["ataxia", "SCA27B", "FGF14", "tardio", "tremor", "GAA", "expansão", "novo"]
+        },
+        {
+            id: 18,
+            gene: "RFC1",
+            disease: "CANVAS",
+            category: "ataxia",
+            inheritance: "AR",
+            inheritanceType: "AR",
+            mutationType: "Expansão AAGGG (pentanucleotídeo)",
+            technique: "PCR + RP-PCR + Long-read sequencing",
+            techniqueEssential: "Análise de expansão específica",
+            prevalence: 4,
+            prevalenceText: "Alta (antes subdiagnosticada)",
+            phenotype: "Ataxia cerebelar + neuropatia sensitiva bilateral + arreflexia vestibular + tosse crônica",
+            observations: "Síndrome CANVAS. Tosse seca crônica é pista clínica. Não detectada por exoma. Comum.",
+            keywords: ["ataxia", "CANVAS", "RFC1", "neuropatia", "vestibular", "tosse", "recessivo", "expansão"]
+        },
+        {
+            id: 19,
+            gene: "ATM",
+            disease: "Ataxia-telangiectasia",
+            category: "ataxia",
+            inheritance: "AR",
+            inheritanceType: "AR",
+            mutationType: "Mutações de ponto + deleções (truncantes)",
+            technique: "Sequenciamento NGS + MLPA",
+            prevalence: 3,
+            prevalenceText: "Moderada",
+            phenotype: "Ataxia + telangiectasias oculocutâneas + imunodeficiência + risco câncer",
+            observations: "AFP elevada é marcador. Risco aumentado de neoplasias. Radiosensibilidade.",
+            keywords: ["ataxia", "telangiectasia", "AFP", "imunodeficiencia", "cancer", "recessivo"]
+        },
+        {
+            id: 20,
+            gene: "POLG",
+            disease: "POLG-relacionada",
+            category: "ataxia",
+            inheritance: "AR/AD",
+            inheritanceType: "AR",
+            mutationType: "Mutações de ponto",
+            technique: "Sequenciamento NGS",
+            prevalence: 3,
+            prevalenceText: "Moderada",
+            phenotype: "Ataxia + PEO + epilepsia + neuropatia + miopatia",
+            observations: "Doença mitocondrial. EVITAR VALPROATO (risco de hepatotoxicidade fatal).",
+            keywords: ["ataxia", "mitocondrial", "POLG", "epilepsia", "PEO", "valproato", "contraindicado"]
+        },
+        {
+            id: 21,
+            gene: "FMR1",
+            disease: "FXTAS",
+            category: "ataxia",
+            inheritance: "XL",
+            inheritanceType: "XL",
+            mutationType: "Expansão CGG (55-200 repeats: pré-mutação)",
+            technique: "PCR + Southern blot",
+            techniqueEssential: "Análise de expansão CGG",
+            prevalence: 3,
+            prevalenceText: "Moderada (homens >50 anos)",
+            phenotype: "Ataxia + tremor de intenção + parkinsonismo + neuropatia + declínio cognitivo",
+            observations: "Síndrome do tremor/ataxia associada ao X frágil. Pré-mutação (não mutação completa). Homens idosos.",
+            keywords: ["ataxia", "FXTAS", "fragil", "tremor", "homem", "idoso", "CGG", "premutação"]
+        },
+        // DISTONIAS
+        {
+            id: 22,
+            gene: "TOR1A",
+            disease: "DYT-TOR1A (DYT1)",
+            category: "distonia",
+            inheritance: "AD",
+            inheritanceType: "AD",
+            mutationType: "Deleção GAG recorrente (c.907_909delGAG)",
+            technique: "PCR específico / Sequenciamento",
+            techniqueEssential: "PCR para deleção GAG específica",
+            prevalence: 5,
+            prevalenceText: "Alta (distonia primária mais comum em Ashkenazi)",
+            phenotype: "Distonia generalizada de início na infância/adolescência, início em membro",
+            observations: "Deleção fundadora c.907_909delGAG. Alta frequência em judeus Ashkenazi. Penetrância ~30%.",
+            keywords: ["distonia", "DYT1", "TOR1A", "generalizada", "infancia", "ashkenazi", "GAG", "deleção"]
+        },
+        {
+            id: 23,
+            gene: "GCH1",
+            disease: "DYT-GCH1 (Distonia dopa-responsiva / Segawa)",
+            category: "distonia",
+            inheritance: "AD",
+            inheritanceType: "AD",
+            mutationType: "Mutações de ponto + deleções",
+            technique: "Sequenciamento NGS + MLPA",
+            techniqueEssential: "MLPA para deleções",
+            prevalence: 4,
+            prevalenceText: "Alta",
+            phenotype: "Distonia de início na infância + flutuação diurna + parkinsonismo",
+            observations: "Resposta dramática e sustentada a baixas doses de L-DOPA. Flutuação diurna característica.",
+            keywords: ["distonia", "dopa-responsiva", "segawa", "GCH1", "levodopa", "diurna", "infancia"]
+        },
+        {
+            id: 24,
+            gene: "THAP1",
+            disease: "DYT-THAP1 (DYT6)",
+            category: "distonia",
+            inheritance: "AD",
+            inheritanceType: "AD",
+            mutationType: "Mutações de ponto + deleções",
+            technique: "Sequenciamento NGS + MLPA",
+            prevalence: 3,
+            prevalenceText: "Moderada",
+            phenotype: "Distonia craniocervical + laríngea (disfonia)",
+            observations: "Início na adolescência. Envolvimento laríngeo comum. Pode generalizar.",
+            keywords: ["distonia", "DYT6", "THAP1", "cervical", "laringea", "disfonia", "adolescencia"]
+        },
+        {
+            id: 25,
+            gene: "SGCE",
+            disease: "DYT-SGCE (Mioclonia-distonia)",
+            category: "distonia",
+            inheritance: "AD",
+            inheritanceType: "AD",
+            mutationType: "Mutações de ponto + deleções",
+            technique: "Sequenciamento NGS + MLPA",
+            techniqueEssential: "MLPA para deleções",
+            prevalence: 4,
+            prevalenceText: "Moderada",
+            phenotype: "Mioclonia + distonia, principalmente cervical e membros superiores",
+            observations: "Imprinting materno (só expressa se herdado do pai). Melhora com álcool. Boa resposta DBS.",
+            keywords: ["distonia", "mioclonia", "SGCE", "alcool", "imprinting", "DBS", "epsilon-sarcoglicana"]
+        },
+        {
+            id: 26,
+            gene: "ANO3",
+            disease: "DYT-ANO3 (DYT24)",
+            category: "distonia",
+            inheritance: "AD",
+            inheritanceType: "AD",
+            mutationType: "Mutações de ponto",
+            technique: "Sequenciamento NGS",
+            prevalence: 3,
+            prevalenceText: "Moderada",
+            phenotype: "Distonia cervical + tremor distônico em adultos",
+            observations: "Início na idade adulta. Mioclonia frequente. Tremor da cabeça comum.",
+            keywords: ["distonia", "cervical", "ANO3", "tremor", "adulto", "DYT24"]
+        },
+        {
+            id: 27,
+            gene: "GNAL",
+            disease: "DYT-GNAL (DYT25)",
+            category: "distonia",
+            inheritance: "AD",
+            inheritanceType: "AD",
+            mutationType: "Mutações de ponto",
+            technique: "Sequenciamento NGS",
+            prevalence: 3,
+            prevalenceText: "Moderada",
+            phenotype: "Distonia cervical adulto, focal",
+            observations: "Início adulto. Raramente generaliza. Envolvimento cervical predominante.",
+            keywords: ["distonia", "cervical", "GNAL", "adulto", "focal", "DYT25"]
+        },
+        {
+            id: 28,
+            gene: "KMT2B",
+            disease: "DYT-KMT2B (DYT28)",
+            category: "distonia",
+            inheritance: "AD",
+            inheritanceType: "AD",
+            mutationType: "Mutações de ponto + deleções (frequentemente de novo)",
+            technique: "Sequenciamento NGS + MLPA",
+            techniqueEssential: "MLPA para deleções",
+            prevalence: 3,
+            prevalenceText: "Moderada",
+            phenotype: "Distonia generalizada + atraso desenvolvimento + baixa estatura + microcefalia",
+            observations: "De novo frequente. Início infância por membros inferiores. Excelente resposta DBS.",
+            keywords: ["distonia", "KMT2B", "desenvolvimento", "DBS", "infancia", "generalizada", "de novo"]
+        },
+        {
+            id: 29,
+            gene: "ATP1A3",
+            disease: "DYT-ATP1A3 (RDP / AHC)",
+            category: "distonia",
+            inheritance: "AD",
+            inheritanceType: "AD",
+            mutationType: "Mutações de ponto",
+            technique: "Sequenciamento NGS",
+            prevalence: 3,
+            prevalenceText: "Moderada",
+            phenotype: "Distonia-parkinsonismo de início rápido / Hemiplegia alternante da infância",
+            observations: "Gatilhos: febre, estresse, exercício, álcool. Deterioração em horas a semanas.",
+            keywords: ["distonia", "parkinsonismo", "rapido", "ATP1A3", "hemiplegia", "alternante", "gatilho"]
+        },
+        {
+            id: 30,
+            gene: "PRRT2",
+            disease: "DYT-PRRT2 (PKD)",
+            category: "distonia",
+            inheritance: "AD",
+            inheritanceType: "AD",
+            mutationType: "Mutações de ponto (p.R217* mais comum)",
+            technique: "Sequenciamento NGS",
+            prevalence: 4,
+            prevalenceText: "Moderada (discinesias paroxísticas)",
+            phenotype: "Discinesia paroxística cinesiogênica - ataques breves desencadeados por movimento",
+            observations: "Excelente resposta a carbamazepina/fenitoína. Associada a epilepsia infantil.",
+            keywords: ["distonia", "paroxistica", "PRRT2", "cinesiogenica", "PKD", "carbamazepina", "movimento"]
+        },
+        {
+            id: 31,
+            gene: "SLC2A1",
+            disease: "DYT-SLC2A1 (GLUT1 deficiency)",
+            category: "distonia",
+            inheritance: "AD",
+            inheritanceType: "AD",
+            mutationType: "Mutações de ponto + deleções",
+            technique: "Sequenciamento NGS + MLPA",
+            prevalence: 2,
+            prevalenceText: "Baixa",
+            phenotype: "Discinesia paroxística induzida por exercício + epilepsia + déficit cognitivo",
+            observations: "Glicose baixa no LCR é diagnóstico. Dieta cetogênica é tratamento.",
+            keywords: ["distonia", "GLUT1", "exercicio", "glicose", "LCR", "cetogenica", "epilepsia"]
+        },
+        // COREIAS
+        {
+            id: 32,
+            gene: "HTT",
+            disease: "Doença de Huntington",
+            category: "coreia",
+            inheritance: "AD",
+            inheritanceType: "AD",
+            mutationType: "Expansão CAG (≥36 patogênica)",
+            technique: "PCR para repetições + Southern blot",
+            techniqueEssential: "Análise de expansão CAG",
+            prevalence: 5,
+            prevalenceText: "Muito alta (5-10/100.000)",
+            phenotype: "Coreia + demência progressiva + transtornos psiquiátricos",
+            observations: ">39 repeats: penetrância completa. 36-39: penetrância reduzida. Antecipação paterna.",
+            keywords: ["coreia", "huntington", "HTT", "demencia", "psiquiatria", "CAG", "expansão"]
+        },
+        {
+            id: 33,
+            gene: "C9orf72",
+            disease: "DFT-ELA / HD-like",
+            category: "coreia",
+            inheritance: "AD",
+            inheritanceType: "AD",
+            mutationType: "Expansão hexanucleotídeo GGGGCC",
+            technique: "PCR + RP-PCR + Southern blot",
+            techniqueEssential: "Análise de expansão hexanucleotídeo",
+            prevalence: 4,
+            prevalenceText: "Alta (causa mais comum de fenocópia HD)",
+            phenotype: "Coreia/parkinsonismo + demência frontotemporal + ELA",
+            observations: "Causa MAIS COMUM de fenocópia de Huntington. Também causa DFT e ELA familiar.",
+            keywords: ["coreia", "huntington", "C9orf72", "DFT", "ELA", "demencia", "fenocopia", "hexanucleotideo"]
+        },
+        {
+            id: 34,
+            gene: "NKX2-1",
+            disease: "Coreia hereditária benigna (BHC)",
+            category: "coreia",
+            inheritance: "AD",
+            inheritanceType: "AD",
+            mutationType: "Mutações de ponto + deleções",
+            technique: "Sequenciamento NGS + MLPA",
+            prevalence: 3,
+            prevalenceText: "Moderada",
+            phenotype: "Coreia não-progressiva + hipotireoidismo congênito + problemas pulmonares",
+            observations: "Síndrome cérebro-tireoide-pulmão. Coreia estável ou melhora com idade.",
+            keywords: ["coreia", "benigna", "NKX2-1", "tireoide", "pulmao", "TITF1", "infantil"]
+        },
+        {
+            id: 35,
+            gene: "VPS13A",
+            disease: "Coreia-acantocitose",
+            category: "coreia",
+            inheritance: "AR",
+            inheritanceType: "AR",
+            mutationType: "Mutações de ponto + deleções",
+            technique: "Sequenciamento NGS + MLPA + Western blot coreína",
+            prevalence: 2,
+            prevalenceText: "Baixa",
+            phenotype: "Coreia + acantócitos + automutilação orolingual + epilepsia + miopatia",
+            observations: "Automutilação labial/lingual característica. CK elevada. Esfregaço com acantócitos.",
+            keywords: ["coreia", "acantocitose", "VPS13A", "automutilacao", "CK", "acantocitos", "lingua"]
+        },
+        {
+            id: 36,
+            gene: "XK",
+            disease: "Síndrome de McLeod",
+            category: "coreia",
+            inheritance: "XL",
+            inheritanceType: "XL",
+            mutationType: "Mutações de ponto + deleções",
+            technique: "Sequenciamento NGS + MLPA + tipagem Kell",
+            prevalence: 1,
+            prevalenceText: "Muito baixa",
+            phenotype: "Coreia + acantócitos + miopatia + cardiomiopatia + neuropatia",
+            observations: "Antígeno Kell fraco/ausente nas hemácias. Risco transfusional. Apenas homens.",
+            keywords: ["coreia", "mcleod", "XK", "acantocitos", "Kell", "cardiomiopatia", "homem"]
+        },
+        {
+            id: 37,
+            gene: "JPH3",
+            disease: "HDL2",
+            category: "coreia",
+            inheritance: "AD",
+            inheritanceType: "AD",
+            mutationType: "Expansão CTG",
+            technique: "PCR para repetições",
+            prevalence: 2,
+            prevalenceText: "Moderada (África) / Baixa (outros)",
+            phenotype: "Fenótipo HD-like",
+            observations: "Quase exclusivo de africanos e afrodescendentes.",
+            keywords: ["coreia", "huntington", "HDL2", "JPH3", "africano", "CTG", "expansão"]
+        },
+        // MIOCLONIAS
+        {
+            id: 38,
+            gene: "CSTB",
+            disease: "EPM1 (Unverricht-Lundborg)",
+            category: "mioclonia",
+            inheritance: "AR",
+            inheritanceType: "AR",
+            mutationType: "Expansão dodecâmero (12bp) no promotor",
+            technique: "PCR específico + Southern blot",
+            techniqueEssential: "Análise de expansão dodecâmero",
+            prevalence: 5,
+            prevalenceText: "Alta (PME mais comum)",
+            phenotype: "Mioclonia progressiva de ação/estímulo + epilepsia + ataxia leve",
+            observations: "Finlândia e Mediterrâneo. Expansão no promotor. Cognição relativamente preservada.",
+            keywords: ["mioclonia", "EPM1", "CSTB", "unverricht", "lundborg", "epilepsia", "progressiva", "expansão"]
+        },
+        {
+            id: 39,
+            gene: "EPM2A",
+            disease: "Doença de Lafora (EPM2A)",
+            category: "mioclonia",
+            inheritance: "AR",
+            inheritanceType: "AR",
+            mutationType: "Mutações de ponto",
+            technique: "Sequenciamento NGS",
+            prevalence: 4,
+            prevalenceText: "Moderada (PME grave)",
+            phenotype: "Mioclonia + epilepsia refratária + demência rapidamente progressiva",
+            observations: "Corpos de Lafora na biópsia. Fatal em ~10 anos. Início adolescência.",
+            keywords: ["mioclonia", "lafora", "EPM2A", "epilepsia", "demencia", "grave", "fatal", "corpos"]
+        },
+        {
+            id: 40,
+            gene: "NHLRC1",
+            disease: "Doença de Lafora (EPM2B)",
+            category: "mioclonia",
+            inheritance: "AR",
+            inheritanceType: "AR",
+            mutationType: "Mutações de ponto",
+            technique: "Sequenciamento NGS",
+            prevalence: 4,
+            prevalenceText: "Moderada",
+            phenotype: "Mioclonia + epilepsia + demência (similar EPM2A)",
+            observations: "Fenótipo semelhante a EPM2A, possivelmente curso levemente mais lento.",
+            keywords: ["mioclonia", "lafora", "NHLRC1", "EPM2B", "malin", "epilepsia"]
+        },
+        {
+            id: 41,
+            gene: "CLN3",
+            disease: "CLN3 (Batten juvenil)",
+            category: "mioclonia",
+            inheritance: "AR",
+            inheritanceType: "AR",
+            mutationType: "Deleção 1kb comum + mutações de ponto",
+            technique: "PCR específico + Sequenciamento NGS",
+            techniqueEssential: "PCR para deleção fundadora 1kb",
+            prevalence: 3,
+            prevalenceText: "Moderada (NCL mais comum)",
+            phenotype: "Perda visual progressiva + epilepsia mioclônica + demência + distúrbios de movimento",
+            observations: "Lipofuscinose ceroide neuronal juvenil (Batten). Deleção fundadora 1kb em ~75%.",
+            keywords: ["mioclonia", "NCL", "CLN3", "batten", "cegueira", "demencia", "lipofuscinose"]
+        },
+        {
+            id: 42,
+            gene: "TPP1",
+            disease: "CLN2 (NCL infantil tardia)",
+            category: "mioclonia",
+            inheritance: "AR",
+            inheritanceType: "AR",
+            mutationType: "Mutações de ponto",
+            technique: "Sequenciamento NGS + Dosagem enzimática",
+            prevalence: 2,
+            prevalenceText: "Baixa",
+            phenotype: "Epilepsia mioclônica + regressão + ataxia + perda visual",
+            observations: "Deficiência de TPP1. Terapia de reposição enzimática disponível (cerliponase alfa).",
+            keywords: ["mioclonia", "NCL", "CLN2", "enzima", "tratavel", "TPP1", "infancia"]
+        },
+        {
+            id: 43,
+            gene: "KCNC1",
+            disease: "EPM7 (MEAK)",
+            category: "mioclonia",
+            inheritance: "AD",
+            inheritanceType: "AD",
+            mutationType: "Mutações de ponto",
+            technique: "Sequenciamento NGS",
+            prevalence: 2,
+            prevalenceText: "Baixa",
+            phenotype: "Mioclonia + epilepsia + ataxia progressiva",
+            observations: "Canalopatia de potássio. Uma das poucas PME autossômicas dominantes.",
+            keywords: ["mioclonia", "EPM7", "MEAK", "KCNC1", "ataxia", "dominante", "potassio"]
+        },
+        {
+            id: 44,
+            gene: "GOSR2",
+            disease: "EPM6",
+            category: "mioclonia",
+            inheritance: "AR",
+            inheritanceType: "AR",
+            mutationType: "Mutações de ponto (p.G144W comum)",
+            technique: "Sequenciamento NGS",
+            prevalence: 2,
+            prevalenceText: "Baixa",
+            phenotype: "Mioclonia + ataxia + escoliose progressiva",
+            observations: "Escoliose grave precoce é característica. Variante p.G144W recorrente.",
+            keywords: ["mioclonia", "EPM6", "GOSR2", "escoliose", "ataxia"]
+        },
+        {
+            id: 45,
+            gene: "GBA",
+            disease: "Gaucher tipo 3 (neuronopático)",
+            category: "mioclonia",
+            inheritance: "AR",
+            inheritanceType: "AR",
+            mutationType: "Mutações de ponto",
+            technique: "Sequenciamento NGS + Dosagem enzimática",
+            prevalence: 2,
+            prevalenceText: "Baixa (forma neuronopática)",
+            phenotype: "Mioclonia + ataxia + paralisia supranuclear do olhar + hepatoesplenomegalia",
+            observations: "Forma neuronopática de Gaucher. Dosagem de glucocerebrosidase. Tratável.",
+            keywords: ["mioclonia", "gaucher", "GBA", "esplenomegalia", "enzima", "tratavel", "supranuclear"]
+        }
+    ];
+
+    // Algorithm recommendations
+    const algorithmData = [
+        {
+            id: "eopd",
+            name: "Parkinsonismo de início precoce",
+            description: "Idade < 50 anos",
+            icon: "🚶",
+            recommendations: {
+                firstLine: ["PRKN (+ MLPA)", "PINK1 (+ MLPA)", "DJ1", "LRRK2", "GBA1"],
+                secondLine: ["SNCA (MLPA)", "ATP13A2", "PLA2G6", "Exoma clínico"],
+                notes: "MLPA obrigatório para PRKN e PINK1 - deleções/duplicações representam ~50% das mutações"
+            }
+        },
+        {
+            id: "latepd",
+            name: "Parkinsonismo tardio familiar",
+            description: "Idade ≥ 50 anos + história familiar AD",
+            icon: "👴",
+            recommendations: {
+                firstLine: ["LRRK2 p.G2019S", "GBA1 screening"],
+                secondLine: ["SNCA", "VPS35", "Painel PD expandido"],
+                notes: "Se Ashkenazi ou árabe norte-africano: prevalência LRRK2 muito alta"
+            }
+        },
+        {
+            id: "scaad",
+            name: "Ataxia dominante com antecipação",
+            description: "História familiar AD, gerações progressivamente mais jovens",
+            icon: "🎯",
+            recommendations: {
+                firstLine: ["SCA1 (ATXN1)", "SCA2 (ATXN2)", "SCA3 (ATXN3)", "SCA6 (CACNA1A)", "SCA7 (ATXN7)", "SCA17 (TBP)"],
+                secondLine: ["FGF14 (SCA27B)", "DRPLA", "Painel ataxias expandido"],
+                notes: "NÃO usar exoma como primeira linha - não detecta expansões de repetição"
+            }
+        },
+        {
+            id: "ataxiaar",
+            name: "Ataxia recessiva / esporádica precoce",
+            description: "Sem história familiar ou consanguinidade",
+            icon: "🧬",
+            recommendations: {
+                firstLine: ["FXN (Friedreich - expansão GAA)"],
+                secondLine: ["RFC1 (CANVAS)", "POLG", "ATM", "SETX", "APTX", "SPG7"],
+                notes: "Se neuropatia sensitiva + tosse crônica: considerar RFC1 fortemente"
+            }
+        },
+        {
+            id: "ataxialate",
+            name: "Ataxia esporádica tardia",
+            description: "Início > 40 anos, sem história familiar clara",
+            icon: "🔬",
+            recommendations: {
+                firstLine: ["SCA3", "SCA6", "SCA2", "SCA1", "SCA7"],
+                secondLine: ["FGF14 (SCA27B)", "RFC1", "POLG", "Painel ataxias"],
+                notes: "FGF14 e RFC1 são causas comuns recentemente reconhecidas de ataxia tardia"
+            }
+        },
+        {
+            id: "dystoniaped",
+            name: "Distonia generalizada pediátrica",
+            description: "Início na infância/adolescência, progressão para generalização",
+            icon: "💪",
+            recommendations: {
+                firstLine: ["TOR1A (deleção GAG)", "GCH1 (+ MLPA)", "KMT2B (+ MLPA)"],
+                secondLine: ["TH", "SPR", "ATP1A3", "Painel distonias"],
+                notes: "Se flutuação diurna ou resposta L-DOPA: priorizar GCH1/TH/SPR"
+            }
+        },
+        {
+            id: "dystoniacerv",
+            name: "Distonia cervical do adulto",
+            description: "Início > 25 anos, predominantemente cervical",
+            icon: "🔄",
+            recommendations: {
+                firstLine: ["ANO3", "GNAL", "THAP1"],
+                secondLine: ["Painel distonias expandido", "Exoma"],
+                notes: "Se mioclonia associada: considerar SGCE (imprinting - herança paterna)"
+            }
+        },
+        {
+            id: "myoclonusdyst",
+            name: "Mioclonia-distonia",
+            description: "Mioclonia + distonia, melhora com álcool",
+            icon: "⚡",
+            recommendations: {
+                firstLine: ["SGCE (+ MLPA)"],
+                secondLine: ["KCTD17", "Painel distonias"],
+                notes: "Imprinting materno: doença só se manifesta se herdado do PAI"
+            }
+        },
+        {
+            id: "chorea",
+            name: "Coreia não-Huntington",
+            description: "Fenótipo HD-like, HTT negativo",
+            icon: "🌀",
+            recommendations: {
+                firstLine: ["C9orf72", "SCA17 (TBP)", "JPH3 (se africano)"],
+                secondLine: ["VPS13A", "NKX2-1", "DRPLA", "PRNP"],
+                notes: "C9orf72 é a causa MAIS COMUM de fenocópia de Huntington"
+            }
+        },
+        {
+            id: "pme",
+            name: "Epilepsia mioclônica progressiva",
+            description: "Mioclonia + epilepsia + deterioração progressiva",
+            icon: "🔥",
+            recommendations: {
+                firstLine: ["CSTB (expansão)", "EPM2A", "NHLRC1"],
+                secondLine: ["CLN genes (NCL)", "GOSR2", "SCARB2", "KCNC1"],
+                notes: "Se suspeita de Lafora: biópsia de pele pode mostrar corpos de Lafora"
+            }
+        }
+    ];
+
+    // ============================================
+    // Application State
+    // ============================================
+    let state = {
+        searchQuery: '',
+        searchMode: 'all',
+        selectedCategory: 'all',
+        viewMode: 'grid',
+        currentView: 'search',
+        selectedPhenotype: null
+    };
+
+    // ============================================
+    // DOM Elements
+    // ============================================
+    const elements = {
+        searchInput: document.getElementById('searchInput'),
+        clearBtn: document.getElementById('clearBtn'),
+        resultsGrid: document.getElementById('resultsGrid'),
+        resultsCount: document.getElementById('resultsCount'),
+        modalOverlay: document.getElementById('modalOverlay'),
+        modalClose: document.getElementById('modalClose'),
+        searchSection: document.getElementById('searchSection'),
+        resultsSection: document.getElementById('resultsSection'),
+        algorithmSection: document.getElementById('algorithmSection'),
+        referenceSection: document.getElementById('referenceSection'),
+        phenotypeSelector: document.getElementById('phenotypeSelector'),
+        recommendationPanel: document.getElementById('recommendationPanel'),
+        refTable: document.getElementById('refTable')
+    };
+
+    // ============================================
+    // Utility Functions
+    // ============================================
+    function normalizeText(text) {
+        return text.toLowerCase()
+            .normalize('NFD')
+            .replace(/[\u0300-\u036f]/g, '');
+    }
+
+    function highlightMatch(text, query) {
+        if (!query) return text;
+        const regex = new RegExp(`(${query})`, 'gi');
+        return text.replace(regex, '<span class="highlight">$1</span>');
+    }
+
+    function getPrevalenceDots(level) {
+        const dots = [];
+        for (let i = 1; i <= 5; i++) {
+            dots.push(`<span class="prevalence-dot ${i <= level ? 'filled' : ''}"></span>`);
+        }
+        return dots.join('');
+    }
+
+    // ============================================
+    // Search & Filter Logic
+    // ============================================
+    function filterGenes() {
+        const query = normalizeText(state.searchQuery);
+        const mode = state.searchMode;
+        const category = state.selectedCategory;
+
+        return genesDatabase.filter(gene => {
+            // Category filter
+            if (category !== 'all' && gene.category !== category) {
+                return false;
+            }
+
+            // Search query filter
+            if (query) {
+                const searchFields = {
+                    all: [gene.gene, gene.disease, gene.phenotype, gene.mutationType, gene.technique, gene.observations, ...gene.keywords],
+                    gene: [gene.gene, ...gene.keywords],
+                    phenotype: [gene.disease, gene.phenotype, gene.observations],
+                    technique: [gene.mutationType, gene.technique]
+                };
+
+                const fieldsToSearch = searchFields[mode] || searchFields.all;
+                const matchFound = fieldsToSearch.some(field => 
+                    normalizeText(field).includes(query)
+                );
+
+                if (!matchFound) return false;
+            }
+
+            return true;
+        });
+    }
+
+    function updateCategoryCounts() {
+        const counts = {
+            all: genesDatabase.length,
+            parkinsonismo: 0,
+            ataxia: 0,
+            distonia: 0,
+            coreia: 0,
+            mioclonia: 0
+        };
+
+        genesDatabase.forEach(gene => {
+            counts[gene.category]++;
+        });
+
+        document.getElementById('countAll').textContent = counts.all;
+        document.getElementById('countParkinsonismo').textContent = counts.parkinsonismo;
+        document.getElementById('countAtaxia').textContent = counts.ataxia;
+        document.getElementById('countDistonia').textContent = counts.distonia;
+        document.getElementById('countCoreia').textContent = counts.coreia;
+        document.getElementById('countMioclonia').textContent = counts.mioclonia;
+    }
+
+    // ============================================
+    // Render Functions
+    // ============================================
+    function renderGeneCard(gene) {
+        const query = state.searchQuery;
+        
+        return `
+            <div class="gene-card ${gene.category}" data-id="${gene.id}">
+                <div class="card-header">
+                    <div class="card-header-top">
+                        <span class="gene-name">${highlightMatch(gene.gene, query)}</span>
+                        <span class="inheritance-badge ${gene.inheritanceType}">${gene.inheritance}</span>
+                    </div>
+                    <p class="disease-name">${highlightMatch(gene.disease, query)}</p>
+                </div>
+                <div class="card-body">
+                    <div class="card-row">
+                        <span class="row-icon">🧬</span>
+                        <div class="row-content">
+                            <div class="row-label">Tipo de Mutação</div>
+                            <div class="row-value">${highlightMatch(gene.mutationType, query)}</div>
+                        </div>
+                    </div>
+                    <div class="card-row">
+                        <span class="row-icon">👁</span>
+                        <div class="row-content">
+                            <div class="row-label">Fenótipo</div>
+                            <div class="row-value">${highlightMatch(gene.phenotype, query)}</div>
+                        </div>
+                    </div>
+                    <div class="card-row">
+                        <span class="row-icon">📊</span>
+                        <div class="row-content">
+                            <div class="row-label">Prevalência</div>
+                            <div class="prevalence-indicator">
+                                <div class="prevalence-dots">${getPrevalenceDots(gene.prevalence)}</div>
+                                <span class="row-value">${gene.prevalenceText}</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="card-footer">
+                    <span class="technique-tag ${gene.techniqueEssential ? 'essential' : ''}">
+                        🔬 ${gene.technique}
+                    </span>
+                    ${gene.techniqueEssential ? `<span class="technique-tag essential">⚠️ ${gene.techniqueEssential}</span>` : ''}
+                </div>
+            </div>
+        `;
+    }
+
+    function renderResults() {
+        const filteredGenes = filterGenes();
+        elements.resultsCount.textContent = filteredGenes.length;
+
+        if (filteredGenes.length === 0) {
+            elements.resultsGrid.innerHTML = `
+                <div class="empty-state">
+                    <div class="empty-icon">🔍</div>
+                    <h3 class="empty-title">Nenhum resultado encontrado</h3>
+                    <p>Tente ajustar os filtros ou usar termos de busca diferentes.</p>
+                </div>
+            `;
+            return;
+        }
+
+        elements.resultsGrid.innerHTML = filteredGenes.map(renderGeneCard).join('');
+
+        // Add click handlers to cards
+        document.querySelectorAll('.gene-card').forEach(card => {
+            card.addEventListener('click', () => {
+                const geneId = parseInt(card.dataset.id);
+                openGeneModal(geneId);
+            });
+        });
+    }
+
+    function openGeneModal(geneId) {
+        const gene = genesDatabase.find(g => g.id === geneId);
+        if (!gene) return;
+
+        document.getElementById('modalGeneName').textContent = gene.gene;
+        document.getElementById('modalDiseaseName').textContent = gene.disease;
+
+        const modalBody = document.getElementById('modalBody');
+        modalBody.innerHTML = `
+            <div class="info-grid">
+                <div class="info-item">
+                    <div class="info-label">Categoria</div>
+                    <div class="info-value" style="text-transform: capitalize;">${gene.category}</div>
+                </div>
+                <div class="info-item">
+                    <div class="info-label">Herança</div>
+                    <div class="info-value">${gene.inheritance}</div>
+                </div>
+                <div class="info-item">
+                    <div class="info-label">Prevalência</div>
+                    <div class="info-value">${gene.prevalenceText}</div>
+                </div>
+                <div class="info-item">
+                    <div class="info-label">Tipo de Mutação</div>
+                    <div class="info-value">${gene.mutationType}</div>
+                </div>
+            </div>
+
+            <div class="modal-section">
+                <h3 class="modal-section-title">👁 Fenótipo Clínico</h3>
+                <div class="modal-section-content">${gene.phenotype}</div>
+            </div>
+
+            <div class="modal-section">
+                <h3 class="modal-section-title">🔬 Técnica Molecular Recomendada</h3>
+                <div class="modal-section-content">
+                    <strong>${gene.technique}</strong>
+                    ${gene.techniqueEssential ? `<br><span style="color: var(--warning);">⚠️ ${gene.techniqueEssential}</span>` : ''}
+                </div>
+            </div>
+
+            <div class="modal-section">
+                <h3 class="modal-section-title">📝 Observações Clínicas</h3>
+                <div class="modal-section-content">${gene.observations}</div>
+            </div>
+
+            <div class="modal-section">
+                <h3 class="modal-section-title">🏷 Palavras-chave</h3>
+                <div class="modal-section-content">
+                    ${gene.keywords.map(k => `<span class="technique-tag">${k}</span>`).join(' ')}
+                </div>
+            </div>
+        `;
+
+        elements.modalOverlay.classList.add('active');
+        document.body.style.overflow = 'hidden';
+    }
+
+    function closeModal() {
+        elements.modalOverlay.classList.remove('active');
+        document.body.style.overflow = '';
+    }
+
+    // ============================================
+    // Algorithm Section
+    // ============================================
+    function renderAlgorithmSection() {
+        elements.phenotypeSelector.innerHTML = algorithmData.map(pheno => `
+            <div class="phenotype-card" data-pheno="${pheno.id}">
+                <div class="phenotype-icon">${pheno.icon}</div>
+                <div class="phenotype-name">${pheno.name}</div>
+                <div class="phenotype-desc">${pheno.description}</div>
+            </div>
+        `).join('');
+
+        document.querySelectorAll('.phenotype-card').forEach(card => {
+            card.addEventListener('click', () => {
+                document.querySelectorAll('.phenotype-card').forEach(c => c.classList.remove('selected'));
+                card.classList.add('selected');
+                showRecommendations(card.dataset.pheno);
+            });
+        });
+    }
+
+    function showRecommendations(phenoId) {
+        const pheno = algorithmData.find(p => p.id === phenoId);
+        if (!pheno) return;
+
+        const panel = elements.recommendationPanel;
+        panel.innerHTML = `
+            <div class="rec-header">🎯 Recomendação para: ${pheno.name}</div>
+            
+            <div class="rec-step">
+                <div class="rec-step-title">1️⃣ Primeira Linha de Investigação</div>
+                <div class="rec-step-content">Testes prioritários baseados na prevalência e yield diagnóstico:</div>
+                <div class="rec-genes">
+                    ${pheno.recommendations.firstLine.map(g => `<span class="rec-gene-tag">${g}</span>`).join('')}
+                </div>
+            </div>
+            
+            <div class="rec-step">
+                <div class="rec-step-title">2️⃣ Segunda Linha</div>
+                <div class="rec-step-content">Se primeira linha negativa:</div>
+                <div class="rec-genes">
+                    ${pheno.recommendations.secondLine.map(g => `<span class="rec-gene-tag">${g}</span>`).join('')}
+                </div>
+            </div>
+            
+            <div class="rec-step">
+                <div class="rec-step-title">⚠️ Observações Importantes</div>
+                <div class="rec-step-content">${pheno.recommendations.notes}</div>
+            </div>
+        `;
+
+        panel.classList.add('visible');
+    }
+
+    // ============================================
+    // Reference Table Section
+    // ============================================
+    function renderReferenceTable() {
+        const techniques = [
+            { name: "PCR + RP-PCR para expansões", type: "Expansões de trinucleotídeos, hexa, penta", genes: "SCA1-3, SCA6-7, HD, DRPLA, C9orf72, FGF14" },
+            { name: "Southern Blot", type: "Expansões muito grandes", genes: "FRDA, C9orf72 (confirmação)" },
+            { name: "Long-read Sequencing", type: "Expansões complexas, SVs", genes: "RFC1, FGF14, TAF1 (XDP)" },
+            { name: "Sequenciamento NGS (Painel)", type: "SNVs, pequenas indels", genes: "Maioria das distonias, PME, parkinsonismo" },
+            { name: "MLPA", type: "CNVs (deleções/duplicações)", genes: "PRKN, PINK1, SNCA, KMT2B, SGCE, GCH1" },
+            { name: "PCR específico", type: "Variantes fundadoras", genes: "TOR1A (GAG del), CLN3 (1kb del)" },
+            { name: "Dosagem enzimática", type: "Deficiências enzimáticas", genes: "GBA (Gaucher), TPP1 (CLN2)" }
+        ];
+
+        elements.refTable.innerHTML = `
+            <thead>
+                <tr>
+                    <th>Técnica Molecular</th>
+                    <th>Tipo de Mutação</th>
+                    <th>Genes Principais</th>
+                </tr>
+            </thead>
+            <tbody>
+                ${techniques.map(t => `
+                    <tr>
+                        <td class="gene-col">${t.name}</td>
+                        <td>${t.type}</td>
+                        <td>${t.genes}</td>
+                    </tr>
+                `).join('')}
+            </tbody>
+        `;
+    }
+
+    // ============================================
+    // View Management
+    // ============================================
+    function switchView(view) {
+        state.currentView = view;
+
+        // Update nav buttons
+        document.querySelectorAll('.nav-btn').forEach(btn => {
+            btn.classList.toggle('active', btn.dataset.view === view);
+        });
+
+        // Show/hide sections
+        elements.searchSection.style.display = view === 'search' ? 'block' : 'none';
+        elements.resultsSection.style.display = view === 'search' ? 'block' : 'none';
+        elements.algorithmSection.classList.toggle('active', view === 'algorithm');
+        elements.referenceSection.classList.toggle('active', view === 'reference');
+
+        if (view === 'algorithm') {
+            renderAlgorithmSection();
+        } else if (view === 'reference') {
+            renderReferenceTable();
+        }
+    }
+
+    // ============================================
+    // Event Listeners
+    // ============================================
+    function setupEventListeners() {
+        // Search input
+        elements.searchInput.addEventListener('input', (e) => {
+            state.searchQuery = e.target.value;
+            elements.clearBtn.classList.toggle('visible', state.searchQuery.length > 0);
+            renderResults();
+        });
+
+        // Clear button
+        elements.clearBtn.addEventListener('click', () => {
+            state.searchQuery = '';
+            elements.searchInput.value = '';
+            elements.clearBtn.classList.remove('visible');
+            renderResults();
+        });
+
+        // Search mode buttons
+        document.querySelectorAll('.mode-btn').forEach(btn => {
+            btn.addEventListener('click', () => {
+                document.querySelectorAll('.mode-btn').forEach(b => b.classList.remove('active'));
+                btn.classList.add('active');
+                state.searchMode = btn.dataset.mode;
+                renderResults();
+            });
+        });
+
+        // Category filters
+        document.querySelectorAll('.category-chip').forEach(chip => {
+            chip.addEventListener('click', () => {
+                document.querySelectorAll('.category-chip').forEach(c => c.classList.remove('active'));
+                chip.classList.add('active');
+                state.selectedCategory = chip.dataset.category;
+                renderResults();
+            });
+        });
+
+        // View toggle
+        document.querySelectorAll('.view-btn').forEach(btn => {
+            btn.addEventListener('click', () => {
+                document.querySelectorAll('.view-btn').forEach(b => b.classList.remove('active'));
+                btn.classList.add('active');
+                state.viewMode = btn.dataset.view;
+                elements.resultsGrid.classList.toggle('list-view', state.viewMode === 'list');
+            });
+        });
+
+        // Navigation buttons
+        document.querySelectorAll('.nav-btn').forEach(btn => {
+            btn.addEventListener('click', () => {
+                switchView(btn.dataset.view);
+            });
+        });
+
+        // Modal close
+        elements.modalClose.addEventListener('click', closeModal);
+        elements.modalOverlay.addEventListener('click', (e) => {
+            if (e.target === elements.modalOverlay) {
+                closeModal();
+            }
+        });
+
+        // Keyboard shortcut
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'Escape') {
+                closeModal();
+            }
+            if (e.key === '/' && e.target.tagName !== 'INPUT') {
+                e.preventDefault();
+                elements.searchInput.focus();
+            }
+        });
+    }
+
+    // ============================================
+    // Initialize Application
+    // ============================================
+    function init() {
+        updateCategoryCounts();
+        renderResults();
+        setupEventListeners();
+        
+        // Focus search input
+        elements.searchInput.focus();
+    }
+
+    // Start the app
+    document.addEventListener('DOMContentLoaded', init);
+    </script>
+</body>
+</html>
